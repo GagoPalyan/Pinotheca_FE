@@ -2,7 +2,6 @@ import { AuthPathEnum, TResponseCookies, type TRequestCookies } from '@/types';
 import { Token } from '@/types/token.types';
 import { BASE_URL } from '@/utils/api';
 import isDev from '@/utils/helpers/isDev.utils';
-import { NextResponse } from 'next/server';
 
 const getCookie = (cookies: TRequestCookies, key: Token) => cookies.get(key)?.value ?? null;
 

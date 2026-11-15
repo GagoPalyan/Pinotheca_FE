@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
-import { IHeaderData } from '@/types';
+import { IHeaderData, Token } from '@/types';
 import Cookies from 'js-cookie';
 import { socketEvent, socketUrl } from '@/types/socket.types';
 import { BASE_URL } from '@/utils/api';
@@ -10,9 +10,8 @@ import { DEFAULT_HEADER_VALUE } from '@/constants/header';
 
 export function useUserInfo(initialData: IHeaderData | null) {
   const [data, setData] = useState<IHeaderData>(initialData ?? DEFAULT_HEADER_VALUE);
-  console.log('initialData', initialData);
 
-  const token = Cookies.get('accessToken');
+  const token = Cookies.get(Token.ACCESS);
 
   useEffect(() => {
     if (!token) return;

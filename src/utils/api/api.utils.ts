@@ -3,7 +3,7 @@ import { AuthPathEnum } from '@/types/auth.types';
 import { PageUrls } from '@/types/path.types';
 import isDev from '@/utils/helpers/isDev.utils';
 import getLanguage from '../helpers/getLanguage.utils';
-import { GetOptions, TErrorObject, TParams } from '@/types';
+import { GetOptions, TErrorObject, Token, TParams } from '@/types';
 import { BASE_URL, AUTH_REQUIRED_URL, IS_SERVER } from './constants';
 import { logoutServer } from '@/server/logout';
 
@@ -41,7 +41,7 @@ async function refreshTokenClient() {
     if (!res.ok) throw new Error('Refresh failed');
 
     const { accessToken } = await res.json();
-    Cookies.set('accessToken', accessToken, {
+    Cookies.set(Token.ACCESS, accessToken, {
       secure: !isDev(),
       sameSite: 'Strict',
     });
@@ -57,7 +57,7 @@ async function getServerAccessToken(): Promise<string | undefined> {
   const { cookies } = require('next/headers') as typeof import('next/headers');
 
   const cookiesStore = await cookies();
-  const token = cookiesStore.get('accessToken')?.value;
+  const token = cookiesStore.get(Token.ACCESS)?.value;
 
   return token;
 }
@@ -123,7 +123,7 @@ async function clientFetch<T>(
 ): Promise<T> {
   try {
     const requiresAuth = AUTH_REQUIRED_URL.has(url);
-    const token = Cookies.get('accessToken');
+    const token = Cookies.get(Token.ACCESS);
 
     if (requiresAuth && !token) {
       logoutClient();
