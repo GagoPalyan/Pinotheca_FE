@@ -1,3 +1,5 @@
+'use client';
+
 import type { IIcon } from '@/types/shared.types';
 import { useCallback } from 'react';
 import { twMerge } from 'tailwind-merge';

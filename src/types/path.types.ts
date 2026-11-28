@@ -12,6 +12,10 @@ enum PageUrls {
   ABOUT_US = '/about-us',
   GALLERY = '/gallery',
   ARTISTS = '/artists',
+  CONTACT_US = '/contact-us',
+  FAQ = '/faq',
+  SHIPPING_AND_RETURNS = '/shipping-and-returns',
+  PRIVACY_POLICY = '/privacy-policy',
 }
 
 export { PageUrls };

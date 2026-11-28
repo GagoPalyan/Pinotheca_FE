@@ -1,9 +1,19 @@
 import Link from 'next/link';
-import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
-function Logo() {
+interface LogoProps {
+  white?: boolean;
+}
+
+function Logo({ white }: LogoProps) {
   return (
-    <Link href="/" className="font-[Inria Serif] text-black text-[18px] italic font-bold">
+    <Link
+      href="/"
+      className={twMerge(
+        'font-[Inria Serif] text-[18px] italic font-bold',
+        white ? 'text-white' : 'text-black',
+      )}
+    >
       Pinotheca
     </Link>
   );
