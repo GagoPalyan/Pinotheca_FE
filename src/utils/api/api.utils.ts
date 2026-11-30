@@ -95,6 +95,7 @@ async function serverFetch<T>(
     }
 
     const data = await res.json().catch(() => null);
+
     if (!res.ok) {
       return Promise.reject({
         status: res.status,

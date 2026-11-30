@@ -12,8 +12,6 @@ async function Gallery({ searchParams }: { searchParams: Promise<ISearchParams> 
   const params = await searchParams;
   const data = await getPictures(params);
 
-  if (!data) throw new Error('Server Error. Try later');
-
   return (
     <Suspense fallback={<Loading />}>
       <GalleryPage data={data} />
