@@ -18,11 +18,11 @@ function AccordionItem({ item, isOpen, onToggle }: IAccordionItemProps) {
         onClick={onToggle}
         className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
       >
-        <span className="text-base font-semibold leading-6 text-[#383640]">{item.title}</span>
+        <span className="text-base font-semibold leading-6 text-gray-800">{item.title}</span>
         <Icon
           name="plus"
           size={6}
-          color="#5767f5"
+          color="var(--color-blue-400)"
           iconClass={twMerge('transition-transform shrink-0', isOpen && 'rotate-45')}
         />
       </button>

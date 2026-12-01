@@ -17,15 +17,15 @@ function Search() {
   useDebounce(search, 300, searchCallback);
 
   return (
-    <div className="bg-gray-100 w-3xs py-2 px-3 rounded-full flex items-center justify-between gap-1">
-      <Icon name="search" size={5} />
+    <div className="w-full sm:max-w-3xs py-1 px-2 flex items-center rounded-md border border-primary-600 justify-between gap-1">
+      <Icon name="search" size={5} color="var(--color-primary-600)" />
       <input
         id="search"
         name="search"
         type="text"
         placeholder="Search"
         value={search}
-        className="w-full base-normal bg-gray-100 text-gray-700 outline-none"
+        className="w-full text-primary-600 outline-none"
         onChange={({ target }) => setSearch(target.value)}
       />
       {search && (
