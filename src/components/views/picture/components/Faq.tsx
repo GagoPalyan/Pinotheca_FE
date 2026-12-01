@@ -15,7 +15,7 @@ function Faq() {
 
   return (
     <section className="w-container flex flex-col items-center gap-14 py-14">
-      <h2 className="faq-title text-gray-800 text-center w-full max-w-2xl">{t('title')}</h2>
+      <h2 className="big-semibold text-gray-800 text-center w-full max-w-2xl">{t('title')}</h2>
       <div className="w-full max-w-2xl">
         <Accordion items={items} />
       </div>
