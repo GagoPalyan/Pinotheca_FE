@@ -9,7 +9,7 @@ function Shipping() {
   return (
     <div className="w-full flex flex-col gap-4">
       <h2 className="text-semibold text-black leading-[21px]">{t('title')}</h2>
-      <div className="flex flex-col gap-1.5 max-w-[244px]">
+      <div className="flex flex-col gap-1.5 max-w-3xs">
         <p className="base-normal text-gray-500 leading-[21px]">{t('description')}</p>
         <div className="flex items-center gap-3">
           <Icon name="shipping" size={5} color="var(--color-gray-500)" />
@@ -18,7 +18,7 @@ function Shipping() {
       </div>
       <div className="flex items-start gap-2">
         <Icon name="secure-pack" size={5} color="var(--color-gray-500)" />
-        <div className="flex flex-col gap-2 max-w-[327px]">
+        <div className="flex flex-col gap-2 max-w-3xs">
           <span className="base-normal font-medium text-gray-500 leading-[21px]">
             {t('packagingTitle')}
           </span>

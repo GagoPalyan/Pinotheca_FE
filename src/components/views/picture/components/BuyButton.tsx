@@ -19,6 +19,8 @@ function BuyButton({ id, isInCart, isSold }: IBuyButton) {
   const { mutateAsync: handleAddToCartPicture } = useCartPicture();
 
   const handleBuy = async () => {
+    if (isSold) return;
+
     try {
       const { isInCart: next } = await handleAddToCartPicture(id);
       setInCart(next);

@@ -1,4 +1,4 @@
-import { IPictureCartResponse } from '@/components/views/gallery';
+import type { IPictureCartResponse } from '@/components/views/gallery';
 import { API } from '@/utils/api/api.utils';
 import { useMutation } from '@tanstack/react-query';
 import { pictureCartPath } from './paths';

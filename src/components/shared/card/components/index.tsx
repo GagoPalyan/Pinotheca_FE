@@ -17,6 +17,7 @@ function Card({
   height,
   material,
   paint,
+  isSold,
 }: IPicture) {
   const href = `${PageUrls.GALLERY}/${id}`;
 
@@ -25,7 +26,7 @@ function Card({
       <Link href={href} className="flex flex-col gap-2">
         <CardImage title={title} imageUrl={imageUrl} />
       </Link>
-      <CardActions price={price} id={id} isLiked={isLiked} isInCart={isInCart} />
+      <CardActions id={id} price={price} isSold={isSold} isLiked={isLiked} isInCart={isInCart} />
       <Link href={href}>
         <CardInfo
           title={title}

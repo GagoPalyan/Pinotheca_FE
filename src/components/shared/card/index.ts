@@ -1,3 +1,2 @@
-import Card from './components';
-
-export default Card;
+export { default } from './components';
+export { default as CardImage } from './components/Image';

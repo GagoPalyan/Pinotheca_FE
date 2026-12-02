@@ -5,15 +5,19 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { TErrorObject } from '@/types';
 import { useCartPicture, useLikePicture } from '@/hooks/api/gallery';
+import { useTranslations } from 'next-intl';
 
 interface IProps {
-  price: string;
   id: string;
+  price: string;
+  isSold: boolean;
   isLiked: boolean;
   isInCart: boolean;
 }
 
-function CardActions({ price, id, isLiked, isInCart }: IProps) {
+function CardActions({ id, price, isSold, isLiked, isInCart }: IProps) {
+  const t = useTranslations('picture');
+
   const [liked, setLiked] = useState<boolean>(isLiked);
   const [inCart, setInCart] = useState<boolean>(isInCart);
 
@@ -40,18 +44,20 @@ function CardActions({ price, id, isLiked, isInCart }: IProps) {
 
   return (
     <div className="w-full flex items-center justify-between">
-      <span>${price}</span>
+      <span className="base-normal">{isSold ? t('sold') : `$${price}`}</span>
       <div className="flex items-center gap-2">
         <Icon
           name={liked ? 'favorites-filled' : 'favorites'}
           color="var(--color-primary-600)"
           handleClick={handleLike}
         />
-        <Icon
-          name={inCart ? 'cart-filled' : 'cart'}
-          color="var(--color-primary-600)"
-          handleClick={handleAddToCart}
-        />
+        {!isSold && (
+          <Icon
+            name={inCart ? 'cart-filled' : 'cart'}
+            color="var(--color-primary-600)"
+            handleClick={handleAddToCart}
+          />
+        )}
       </div>
     </div>
   );

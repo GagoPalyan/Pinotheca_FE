@@ -1,4 +1,4 @@
-import { IPictureLikeResponse } from '@/components/views/gallery';
+import type { IPictureLikeResponse } from '@/components/views/gallery';
 import { API } from '@/utils/api/api.utils';
 import { useMutation } from '@tanstack/react-query';
 import { pictureLikePath } from './paths';

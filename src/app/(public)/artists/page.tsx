@@ -1,10 +1,15 @@
 import ArtistsPage from '@/components/views/artists';
+import { getArtists } from '@/components/views/artists/utils';
+import type { ISearchParams } from '@/components/views/gallery';
 
 export const metadata = {
   title: 'Artists',
   description: 'Find your favorite artists',
 };
 
-export default function Artists() {
-  return <ArtistsPage />;
+export default async function Artists({ searchParams }: { searchParams: ISearchParams }) {
+  const params = await searchParams;
+  const data = await getArtists(params);
+
+  return <ArtistsPage data={data} />;
 }

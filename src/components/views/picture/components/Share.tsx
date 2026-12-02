@@ -40,7 +40,7 @@ function Share({ id, title, imageUrl, sharesCount, onSharesCountChange }: IShare
     <div className="w-full flex flex-col gap-3.5">
       <div className="flex items-center gap-2">
         <p className="base-normal text-black leading-[21px]">{t('share')}</p>
-        <span className="meta-semibold text-gray-600">{sharesCount}</span>
+        <span className="text-gray-600">{sharesCount}</span>
       </div>
       <div className="flex items-center gap-3">
         {SHARE_NETWORKS.map((network) => (
